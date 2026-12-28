@@ -112,7 +112,12 @@ $("search").addEventListener("submit", async e => {
     data = await load(name);
     const total = data.daily.reduce((s, d) => s + d.downloads, 0);
     $("name").textContent = data.name;
-    $("summary").textContent = `First released ${iso(data.created)}. ${fmt(total)} downloads recorded.`;
+    const summary = $("summary");
+    summary.textContent = `First released ${iso(data.created)}. `;
+    const count = document.createElement("span");
+    count.className = "downloads-count";
+    count.textContent = fmt(total);
+    summary.append(count, " downloads recorded.");
     $("results").hidden = false;
     $("status").textContent = "";
     render();

@@ -210,6 +210,7 @@ button:disabled { opacity: .55; cursor: wait; transform: none; box-shadow: none;
 .results-heading .eyebrow { margin-bottom: 4px; color: var(--accent); }
 h2#name { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); letter-spacing: -.05em; overflow-wrap: anywhere; }
 #summary { margin: 5px 0 0; }
+#summary .downloads-count { color: var(--accent); font-weight: 600; }
 
 .report-mark {
   display: grid;

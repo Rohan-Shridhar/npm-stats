@@ -50,6 +50,7 @@ main { max-width: 1040px; margin: auto; padding: 0 24px; }
   letter-spacing: .08em;
 }
 
+.header-note-a{colo: inherit; text-decoration: none;}
 .header-note { color: var(--muted); }
 
 .hero {

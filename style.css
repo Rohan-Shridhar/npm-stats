@@ -50,7 +50,7 @@ main { max-width: 1040px; margin: auto; padding: 0 24px; }
   letter-spacing: .08em;
 }
 
-.header-note-a{colo: inherit; text-decoration: none;}
+.header-note-a{color: inherit; text-decoration: none;}
 .header-note { color: var(--muted); }
 
 .hero {
@@ -215,15 +215,19 @@ h2#name { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); letter-spacing: -.05
 
 .report-mark {
   display: grid;
-  width: 54px;
-  height: 54px;
-  flex: 0 0 54px;
+  padding: 10px;
   place-items: center;
   border: 2px solid var(--ink);
   background: #ffc95e;
-  box-shadow: 3px 3px 0 var(--ink);
-  font-size: 1.7rem;
+  color: var(--ink);
   font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.report-mark:hover{
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }

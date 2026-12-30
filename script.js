@@ -86,7 +86,7 @@ function render() {
     data: {
       labels: points.map(r => r[0]),
       datasets: [{ label: "Downloads", data: points.map(r => r[r.length - 1]),
-        backgroundColor: color("--accent"), borderColor: color("--accent"), borderWidth: 1, pointRadius: 0 }]
+        backgroundColor: color("--accent"), borderColor: color("--line"), borderWidth: 1, pointRadius: 0 }]
     },
     options: {
       maintainAspectRatio: false,

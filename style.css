@@ -276,6 +276,7 @@ footer {
   form label { width: 100%; }
   input { min-width: 0; width: 100%; flex-basis: 100%; }
   #go { width: 100%; }
+  .results-heading { flex-wrap: wrap; }
   #chartBox { height: 300px; padding: 10px; }
   footer { flex-direction: column; }
 }

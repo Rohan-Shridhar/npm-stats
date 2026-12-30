@@ -112,7 +112,11 @@ $("search").addEventListener("submit", async e => {
     data = await load(name);
     const total = data.daily.reduce((s, d) => s + d.downloads, 0);
     $("name").textContent = data.name;
-    $("npm-link").href = "https://www.npmjs.com/package/" + data.name;
+    const npmPath = data.name.split("/").map((part, i) =>
+      i === 0 && part.startsWith("@") ? "@" + encodeURIComponent(part.slice(1)) : encodeURIComponent(part)
+    ).join("/");
+    $("npm-link").href = "https://www.npmjs.com/package/" + npmPath;
+    $("npm-link").setAttribute("aria-label", `View ${data.name} on npm`);
     const summary = $("summary");
     summary.textContent = `First released ${iso(data.created)}. `;
     const count = document.createElement("span");

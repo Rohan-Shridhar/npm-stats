@@ -50,7 +50,8 @@ main { max-width: 1040px; margin: auto; padding: 0 24px; }
   letter-spacing: .08em;
 }
 
-.header-note-a{color: inherit; text-decoration: none;}
+.header-note-a{display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none;}
+.github-mark{width: 13px; height: 13px; flex: 0 0 auto; fill: currentColor;}
 .header-note { color: var(--muted); }
 
 .hero {

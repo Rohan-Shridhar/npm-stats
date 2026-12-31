@@ -208,26 +208,26 @@ button:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink
 #go, nav button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
 #go:hover { background: var(--accent); color: var(--ink); }
 button:disabled { opacity: .55; cursor: wait; transform: none; box-shadow: none; }
-#go:disabled span {
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+#status, #note, #summary { color: var(--muted); }
+#status { min-height: 24px; margin: 18px 0 0; }
+#search:has(#go:disabled) + #status::before {
+  content: "";
   display: inline-block;
   width: 1rem;
   height: 1rem;
-  vertical-align: middle;
-  font-size: 0;
+  margin-right: .5rem;
+  vertical-align: -.15em;
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #go:disabled span { animation: spin .8s linear infinite; }
+  #search:has(#go:disabled) + #status::before { animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(1turn); } }
 }
-
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-
-#status, #note, #summary { color: var(--muted); }
-#status { min-height: 24px; margin: 18px 0 0; }
 
 #results { padding: 36px 0 22px; }
 

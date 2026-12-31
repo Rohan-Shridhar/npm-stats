@@ -103,31 +103,46 @@ h1 span { color: #3DC7F5; text-shadow: 2px 2px 0 var(--ink); }
   padding: 11px 15px;
   border: 2px solid var(--ink);
   background: #3DC7F5;
-  box-shadow: 3px 3px 0 var(--ink);
   color: var(--ink);
   font-weight: 800;
   text-decoration: none;
 }
 
-.hero-link:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.hero-link:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
 
 .hero-sticker {
   position: absolute;
-  right: 7%;
-  bottom: 14%;
   display: grid;
   width: 112px;
   height: 112px;
   place-content: center;
-  border: 2px solid var(--ink);
+  border: 2px dashed var(--ink);
   border-radius: 50%;
   background: #3DC7F5;
   color: var(--ink);
   line-height: 1.25;
   text-align: center;
-  transform: rotate(12deg);
+  transform: rotate(10deg);
 }
-
+.hero-sticker:hover{
+  transform: rotate(15deg) translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.hero-sticker-cover {
+  position: absolute;
+  right: 14%;
+  bottom: 14%;
+  display: grid;
+  width: 120px;
+  height: 120px;
+  place-content: center;
+  border: 2px dotted var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.25;
+  text-align: center;
+}
 .search-section {
   padding: 36px 0 30px;
   border-bottom: 2px solid var(--ink);
@@ -191,7 +206,7 @@ button {
 button:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
 
 #go, nav button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
-#go:hover { background: var(--accent-dark); color: var(--ink); }
+#go:hover { background: var(--accent); color: var(--ink); }
 button:disabled { opacity: .55; cursor: wait; transform: none; box-shadow: none; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 

@@ -55,7 +55,16 @@
         <h2 id="name"></h2>
         <p id="summary"></p>
       </div>
-      <a class="report-mark" id="npm-link" href="https://www.npmjs.com/" target="_blank" rel="noopener noreferrer">View on npm &#8599;</a>
+      <div class="result-actions">
+        <a class="report-mark" id="npm-link" href="https://www.npmjs.com/" target="_blank" rel="noopener noreferrer">View on npm &#8599;</a>
+        <div class="report-action">
+          <button type="button" id="download-report" class="report-download" aria-describedby="report-status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download report <span class="report-download-ext">PDF</span>
+          </button>
+          <p class="report-status" id="report-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
     </div>
     <nav>
       <button data-view="daily" aria-pressed="true">Per day</button>
@@ -70,5 +79,6 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
 <script src="script.js"></script>
+<script src="report.js"></script>
 </body>
 </html>

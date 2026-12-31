@@ -53,12 +53,26 @@ async function load(name) {
   return { name, created, daily, months: Object.entries(months), versions };
 }
 
-function render() {
-  const rows = {
+function rowsFor(v) {
+  return {
     daily: () => data.daily.map(d => [d.day, d.downloads]),
     monthly: () => data.months,
     versions: () => (data.versions || []).map(v => [v.version, v.date ? iso(v.date) : "", v.count])
-  }[view]();
+  }[v]();
+}
+
+// Column headers plus rows in display order (newest first for the date views).
+function tableModel(rows) {
+  return {
+    heads: view === "versions" ? ["Version", "Released", "Downloads (7 days)"]
+      : [view === "daily" ? "Day" : "Month", "Downloads"],
+    rows: view === "versions" ? rows : [...rows].reverse()
+  };
+}
+
+function render() {
+  const rows = rowsFor(view);
+  const { heads, rows: tableRows } = tableModel(rows);
 
   $("note").textContent = {
     daily: data.created < Date.parse("2015-01-10")
@@ -70,36 +84,105 @@ function render() {
       : "Version data could not be loaded. Try searching again."
   }[view];
 
-  const heads = view === "versions" ? ["Version", "Released", "Downloads (7 days)"]
-    : [view === "daily" ? "Day" : "Month", "Downloads"];
   document.querySelector("thead").innerHTML = "<tr>" + heads.map(h => `<th>${h}</th>`).join("") + "</tr>";
-  const list = view === "versions" ? rows : [...rows].reverse();
-  document.querySelector("tbody").innerHTML = list.map(r =>
+  document.querySelector("tbody").innerHTML = tableRows.map(r =>
     "<tr>" + r.map(c => `<td>${typeof c === "number" ? fmt(c) : c}</td>`).join("") + "</tr>").join("");
 
-  const points = view === "versions" ? rows.slice(0, 20) : rows;
+  chart?.destroy();
+  chart = buildChart($("chart"), view);
+}
+
+// One chart spec per view, shared by the on-page chart and the PDF charts so
+// the two can never drift apart.
+function chartSpec(v) {
+  const rows = rowsFor(v);
+  const points = v === "versions" ? rows.slice(0, 20) : rows;
+  return {
+    type: v === "daily" ? "line" : "bar",
+    labels: points.map(r => r[0]),
+    values: points.map(r => r[r.length - 1])
+  };
+}
+
+function buildChart(target, v, print = false) {
+  const spec = chartSpec(v);
   const css = getComputedStyle(document.documentElement);
   const color = k => css.getPropertyValue(k).trim();
-  chart?.destroy();
-  chart = new Chart($("chart"), {
-    type: view === "daily" ? "line" : "bar",
+  const tickFont = print ? { size: 21, weight: 700, family: "JetBrains Mono, monospace" } : undefined;
+
+  return new Chart(target, {
+    type: spec.type,
     data: {
-      labels: points.map(r => r[0]),
-      datasets: [{ label: "Downloads", data: points.map(r => r[r.length - 1]),
-        backgroundColor: color("--accent"), borderColor: color("--line"), borderWidth: 1, pointRadius: 0 }]
+      labels: spec.labels,
+      datasets: [{
+        label: "Downloads",
+        data: spec.values,
+        backgroundColor: color("--accent"),
+        borderColor: color("--line"),
+        borderWidth: print ? 2 : 1,
+        pointRadius: 0
+      }]
     },
     options: {
       maintainAspectRatio: false,
       animation: false,
+      responsive: !print,
+      devicePixelRatio: print ? 1 : undefined,
+      layout: { padding: print ? { top: 12, right: 12, bottom: 8, left: 4 } : 0 },
       interaction: { mode: "index", intersect: false },
       plugins: { legend: { display: false } },
       scales: {
-        x: { ticks: { color: color("--muted"), maxTicksLimit: view === "versions" ? 20 : 10 }, grid: { display: false } },
-        y: { beginAtZero: true, ticks: { color: color("--muted"), callback: v => Intl.NumberFormat("en", { notation: "compact" }).format(v) }, grid: { color: color("--line") } }
+        x: {
+          ticks: { color: color("--muted"), maxTicksLimit: v === "versions" ? 20 : 10, font: tickFont, padding: print ? 8 : 3 },
+          grid: { display: false }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: {
+            color: color("--muted"),
+            font: tickFont,
+            padding: print ? 8 : 3,
+            callback: n => Intl.NumberFormat("en", { notation: "compact" }).format(n)
+          },
+          grid: { color: print ? "#DDDDDD" : color("--line"), lineWidth: print ? 1.5 : 1 }
+        }
       }
     }
   });
 }
+
+// Draws any view at print resolution off-screen and returns a flat PNG,
+// so the PDF can carry all three charts while the page keeps showing one.
+async function renderChartImage(v, width, height, background = "#FFFFFF") {
+  const holder = document.createElement("div");
+  holder.setAttribute("aria-hidden", "true");
+  holder.style.cssText = `position:absolute;left:-10000px;top:0;width:${width}px;height:${height}px;overflow:hidden;pointer-events:none;`;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  holder.append(canvas);
+  document.body.append(holder);
+
+  let instance;
+  try {
+    instance = buildChart(canvas, v, true);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    const flat = document.createElement("canvas");
+    flat.width = width;
+    flat.height = height;
+    const ctx = flat.getContext("2d");
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(canvas, 0, 0);
+    return flat.toDataURL("image/png");
+  } finally {
+    instance?.destroy();
+    holder.remove();
+  }
+}
+
 
 $("search").addEventListener("submit", async e => {
   e.preventDefault();
@@ -140,3 +223,52 @@ document.querySelector("nav").addEventListener("click", e => {
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", b === e.target));
   render();
 });
+
+const VIEW_NAMES = { daily: "Per day", monthly: "Per month", versions: "Per version" };
+
+// Headline figures for the report, derived from the daily series.
+function summaryStats() {
+  const daily = data.daily;
+  if (!daily.length) return null;
+  const total = daily.reduce((sum, d) => sum + d.downloads, 0);
+  const peak = daily.reduce((a, b) => (b.downloads > a.downloads ? b : a), daily[0]);
+  return {
+    total,
+    last30: daily.slice(-30).reduce((sum, d) => sum + d.downloads, 0),
+    lastDay: daily[daily.length - 1].day,
+    peak: peak.downloads,
+    peakDay: peak.day,
+    average: Math.round(total / daily.length),
+    days: daily.length
+  };
+}
+
+function viewRange(v) {
+  const rows = rowsFor(v);
+  if (!rows.length) return "No data";
+  if (v === "versions") {
+    const count = Math.min(rows.length, 20);
+    return `Last 7 days, top ${count} ${count === 1 ? "version" : "versions"}`;
+  }
+  return `${rows[0][0]} to ${rows[rows.length - 1][0]}`;
+}
+
+// Read-only view of the loaded package, consumed by report.js to build the PDF.
+window.npmStatsApp = {
+  snapshot() {
+    if (!data) return null;
+    return {
+      name: data.name,
+      created: data.created,
+      stats: summaryStats(),
+      views: Object.keys(VIEW_NAMES).map(id => ({
+        id,
+        label: VIEW_NAMES[id],
+        range: viewRange(id),
+        ready: id !== "versions" || !!data.versions
+      }))
+    };
+  },
+  renderChartImage
+};
+

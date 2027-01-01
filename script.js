@@ -207,6 +207,7 @@ $("search").addEventListener("submit", async e => {
     count.textContent = fmt(total);
     summary.append(count, " downloads recorded.");
     $("results").hidden = false;
+    $("default-packages").hidden = true;
     $("status").textContent = "";
     render();
   } catch (err) {
@@ -214,6 +215,13 @@ $("search").addEventListener("submit", async e => {
   } finally {
     $("go").disabled = false;
   }
+});
+
+$("default-packages").addEventListener("click", e => {
+  const pkg = e.target.closest(".default-pkg")?.dataset.pkg;
+  if (!pkg || $("go").disabled) return;
+  $("pkg").value = pkg;
+  $("search").requestSubmit();
 });
 
 document.querySelector("nav").addEventListener("click", e => {

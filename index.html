@@ -41,6 +41,14 @@
       <button id="go">Show stats <span aria-hidden="true">↗</span></button>
     </form>
     <p id="status" role="status">Enter a package name to see its download stats.</p>
+    <p class="default-packages" id="default-packages" aria-label="Default package choices">
+      Try:
+      <button type="button" class="default-pkg" data-pkg="react">react</button>,
+      <button type="button" class="default-pkg" data-pkg="lodash">lodash</button>,
+      <button type="button" class="default-pkg" data-pkg="axios">axios</button>,
+      <button type="button" class="default-pkg" data-pkg="react-dom">react-dom</button>,
+      <button type="button" class="default-pkg" data-pkg="zod">zod</button>
+    </p>
   </section>
 
   <section id="results" hidden>

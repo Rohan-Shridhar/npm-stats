@@ -207,6 +207,28 @@ button:disabled { opacity: .55; cursor: wait; transform: none; box-shadow: none;
   @keyframes spin { to { transform: rotate(1turn); } }
 }
 
+.default-packages {
+  margin: 8px 0 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .82rem;
+}
+
+.default-pkg {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.default-pkg:hover {
+  transform: none;
+  box-shadow: none;
+  text-decoration-thickness: 2px;
+}
+
 #results { padding: 36px 0 22px; }
 
 .results-heading {

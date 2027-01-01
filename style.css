@@ -43,7 +43,7 @@ main { max-width: 1040px; margin: auto; padding: 0 24px; }
 
 .wordmark span { color: var(--ink); }
 
-.header-note, .eyebrow, .step-number, .hero-sticker {
+.header-note, .eyebrow, .hero-sticker {
   font-family: "JetBrains Mono", monospace;
   font-size: .72rem;
   font-weight: 700;
@@ -67,17 +67,6 @@ main { max-width: 1040px; margin: auto; padding: 0 24px; }
 }
 
 .eyebrow { margin: 0 0 12px; text-transform: uppercase; }
-
-.hero .eyebrow { color: var(--ink); }
-
-.eyebrow-dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: #3DC7F5;
-}
 
 h1 {
   max-width: 700px;
@@ -149,19 +138,7 @@ h1 span { color: #3DC7F5; text-shadow: 2px 2px 0 var(--ink); }
   border-bottom: 2px solid var(--ink);
 }
 
-.section-heading { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
-
-.step-number {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
-  place-items: center;
-  border: 2px solid var(--ink);
-  background: #3DC7F5;
-}
-
-.search-section .eyebrow { margin: 0 0 2px; color: var(--ink); }
+.section-heading { margin-bottom: 18px; }
 
 .section-heading h2 { margin: 0; font-size: 1.6rem; letter-spacing: -.04em; }
 

@@ -322,8 +322,9 @@ footer {
 @media (max-width: 600px) {
   main { padding: 0 16px; }
   .header-note { max-width: 150px; font-size: .6rem; text-align: right; }
-  .hero { min-height: 400px; padding: 42px 22px 110px; }
-  .hero-sticker { right: 20px; bottom: 18px; width: 82px; height: 82px; font-size: .58rem; }
+  .hero { min-height: 400px; padding: 42px 22px 124px; }
+  .hero-sticker-cover { right: 16px; bottom: 16px; width: 90px; height: 90px; }
+  .hero-sticker { position: static; width: 82px; height: 82px; font-size: .58rem; }
   form { align-items: stretch; }
   form label { width: 100%; }
   input { min-width: 0; width: 100%; flex-basis: 100%; }
